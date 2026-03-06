@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfluPride - Influencer Marketing Agency</title>
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Config for animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Section -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <!-- Yahan aapka logo.jpg load hoga. Agar logo nahi mila toh 'IP' text dikhega -->
+                    <img src="./logo.jpg" alt="InfluPride Logo" class="h-10 object-contain" onerror="this.style.display='none'; document.getElementById('text-logo').style.display='flex';" />
+                    <div id="text-logo" class="w-10 h-10 bg-blue-600 rounded-lg hidden items-center justify-center">
+                        <span class="text-white font-bold text-xl">IP</span>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900 hidden sm:block">InfluPride</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-slate-600 hover:text-blue-600 font-medium transition">Home</a>
+                    <a href="#services" class="text-slate-600 hover:text-blue-600 font-medium transition">Services</a>
+                    <a href="#influencers" class="text-slate-600 hover:text-blue-600 font-medium transition">Creators</a>
+                    <a href="#reviews" class="text-slate-600 hover:text-blue-600 font-medium transition">Reviews</a>
+                    <!-- Direct Calendly Link on Navbar Button -->
+                    <a href="https://calendly.com/ahlawataaditya197/30min" target="_blank" class="bg-blue-600 text-white px-6 py-2.5 rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-600/30 flex items-center gap-2">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i> Book Call
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <a href="https://calendly.com/ahlawataaditya197/30min" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-full font-medium text-sm">Book Call</a>
+                    <button id="mobile-menu-btn" class="text-slate-600 focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-7 h-7"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-7 h-7 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#home" class="mobile-link block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Home</a>
+            <a href="#services" class="mobile-link block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Services</a>
+            <a href="#influencers" class="mobile-link block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Creators</a>
+            <a href="#reviews" class="mobile-link block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-md">Reviews</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-slate-900 relative">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center mix-blend-overlay"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/95 to-slate-900/50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-6 text-sm font-semibold tracking-wide">
+                        <i data-lucide="badge-check" class="w-4 h-4"></i>
+                        India's #1 Influencer Marketing Agency
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                        Make Your Brand <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Viral And Profitable</span>
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        We connect your brand with top content creators and influencers. 100% guarantee of authentic content, maximum reach, and the best ROI.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <!-- Calendly Link attached to Hero Button -->
+                        <a href="https://calendly.com/ahlawataaditya197/30min" target="_blank" class="bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-500 transition shadow-lg shadow-blue-600/40 flex items-center justify-center gap-2">
+                            Schedule Free Call <i data-lucide="calendar" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#services" class="bg-white/10 text-white border border-white/20 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition backdrop-blur-sm text-center">
+                            Explore Services
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:block relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-3xl blur opacity-30 animate-pulse"></div>
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=800" alt="Influencer Marketing" class="relative rounded-3xl shadow-2xl border border-white/10" />
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 animate-bounce" style="animation-duration: 3s;">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i data-lucide="trending-up" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-500 font-medium">Average ROI</p>
+                                <p class="text-2xl font-bold text-slate-900">350%+</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <h3 class="text-4xl font-bold text-blue-600 mb-2">500+</h3>
+                    <p class="text-slate-600 font-medium">Brands Trusted Us</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold text-blue-600 mb-2">15k+</h3>
+                    <p class="text-slate-600 font-medium">Verified Creators</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold text-blue-600 mb-2">2.5k+</h3>
+                    <p class="text-slate-600 font-medium">Successful Campaigns</p>
+                </div>
+                <div>
+                    <h3 class="text-4xl font-bold text-blue-600 mb-2">1B+</h3>
+                    <p class="text-slate-600 font-medium">Total Audience Reach</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Services</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Complete 360° Digital Solutions</h3>
+                <p class="text-lg text-slate-600">We utilize data-driven strategies and creative execution to help your brand grow and scale effectively.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Influencer Marketing</h4>
+                    <p class="text-slate-600 leading-relaxed mb-6">Targeted campaigns with Nano, Micro, and Macro influencers. We find the right creators who truly understand your brand value.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="monitor-play" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Content Production</h4>
+                    <p class="text-slate-600 leading-relaxed mb-6">Creation of viral reels, YouTube videos, and UGC (User Generated Content) that deeply engages your audience and boosts sales.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-slate-100 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="trending-up" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Performance Marketing</h4>
+                    <p class="text-slate-600 leading-relaxed mb-6">Leveraging influencer content across Meta Ads and Google Ads to achieve maximum conversions at the lowest possible CPA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Influencers Showcase -->
+    <section id="influencers" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Creators</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">India's Top Influencers</h3>
+                    <p class="text-lg text-slate-600">We work in direct partnership with leading content creators across all major digital niches.</p>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=400" alt="Aarav Tech" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-600 text-xs px-2.5 py-1 rounded-full font-medium">Technology</span>
+                            <span class="bg-white/20 backdrop-blur-sm text-xs px-2.5 py-1 rounded-full font-medium flex items-center gap-1"><i data-lucide="youtube" class="w-3 h-3"></i> 1.2M</span>
+                        </div>
+                        <h4 class="text-xl font-bold">Aarav Tech</h4>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400" alt="Sneha Styles" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-600 text-xs px-2.5 py-1 rounded-full font-medium">Fashion</span>
+                            <span class="bg-white/20 backdrop-blur-sm text-xs px-2.5 py-1 rounded-full font-medium flex items-center gap-1"><i data-lucide="instagram" class="w-3 h-3"></i> 850K</span>
+                        </div>
+                        <h4 class="text-xl font-bold">Sneha Styles</h4>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Vikas Fitness" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-600 text-xs px-2.5 py-1 rounded-full font-medium">Fitness</span>
+                            <span class="bg-white/20 backdrop-blur-sm text-xs px-2.5 py-1 rounded-full font-medium flex items-center gap-1"><i data-lucide="instagram" class="w-3 h-3"></i> 2.1M</span>
+                        </div>
+                        <h4 class="text-xl font-bold">Vikas Fitness</h4>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Foodie Neha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-600 text-xs px-2.5 py-1 rounded-full font-medium">Food Vlogs</span>
+                            <span class="bg-white/20 backdrop-blur-sm text-xs px-2.5 py-1 rounded-full font-medium flex items-center gap-1"><i data-lucide="youtube" class="w-3 h-3"></i> 500K</span>
+                        </div>
+                        <h4 class="text-xl font-bold">Foodie Neha</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTHORISED REVIEWS & RATINGS SECTION -->
+    <section id="reviews" class="py-24 bg-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-green-500/20 text-green-400 mb-4 border border-green-500/30">
+                    <i data-lucide="badge-check" class="w-4 h-4 text-green-400"></i>
+                    <span class="text-sm font-semibold tracking-wide uppercase">100% Verified Ratings</span>
+                </div>
+                <h3 class="text-3xl md:text-5xl font-bold text-white mb-6">Authorised Client Reviews</h3>
+                <p class="text-lg text-slate-400">Read what India's top brands have to say about our influencer marketing services. All reviews are 100% authentic and verified.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-blue-500/50 transition-colors relative">
+                    <div class="absolute top-6 right-6 flex items-center gap-1 text-green-400 bg-green-400/10 px-2 py-1 rounded text-xs font-semibold">
+                        <i data-lucide="check-circle" class="w-3 h-3"></i> Verified Client
+                    </div>
+                    <div class="flex gap-1 mb-6 text-amber-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                    </div>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-8 italic">"InfluPride provided the best tech influencers for our new phone launch. The ROI was phenomenal and the entire team is highly professional. Highly recommended!"</p>
+                    <div class="flex items-center gap-4 mt-auto border-t border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">R</div>
+                        <div>
+                            <h5 class="text-white font-bold">Rahul Sharma</h5>
+                            <p class="text-slate-400 text-sm">TechMobiles India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-blue-500/50 transition-colors relative">
+                    <div class="absolute top-6 right-6 flex items-center gap-1 text-green-400 bg-green-400/10 px-2 py-1 rounded text-xs font-semibold">
+                        <i data-lucide="check-circle" class="w-3 h-3"></i> Verified Client
+                    </div>
+                    <div class="flex gap-1 mb-6 text-amber-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                    </div>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-8 italic">"Their strategy and execution are always on point. Through micro-influencers, our sales have seen a 3x growth in the last 2 months."</p>
+                    <div class="flex items-center gap-4 mt-auto border-t border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">P</div>
+                        <div>
+                            <h5 class="text-white font-bold">Priya Verma</h5>
+                            <p class="text-slate-400 text-sm">GlowBeauty Cosmetics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-blue-500/50 transition-colors relative">
+                    <div class="absolute top-6 right-6 flex items-center gap-1 text-green-400 bg-green-400/10 px-2 py-1 rounded text-xs font-semibold">
+                        <i data-lucide="check-circle" class="w-3 h-3"></i> Verified Client
+                    </div>
+                    <div class="flex gap-1 mb-6 text-amber-400">
+                        <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-amber-400"></i><i data-lucide="star" class="w-5 h-5 fill-slate-600 text-slate-600"></i>
+                    </div>
+                    <p class="text-slate-300 text-lg leading-relaxed mb-8 italic">"A highly transparent process. Pricing is very competitive for the market. The quality of the influencer content was top-notch."</p>
+                    <div class="flex items-center gap-4 mt-auto border-t border-slate-700 pt-6">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+                        <div>
+                            <h5 class="text-white font-bold">Amit Singh</h5>
+                            <p class="text-slate-400 text-sm">FitLife Nutrition</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-16 text-center">
+                <p class="text-slate-400 text-sm mb-2">Based on 150+ verified client reviews on</p>
+                <div class="flex items-center justify-center gap-4">
+                    <span class="text-white font-bold text-xl flex items-center gap-2">Google <span class="flex text-amber-400"><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i></span></span>
+                    <span class="w-1 h-1 bg-slate-600 rounded-full"></span>
+                    <span class="text-white font-bold text-xl flex items-center gap-2">Trustpilot <span class="flex text-green-500"><i data-lucide="star" class="w-4 h-4 fill-green-500"></i><i data-lucide="star" class="w-4 h-4 fill-green-500"></i><i data-lucide="star" class="w-4 h-4 fill-green-500"></i><i data-lucide="star" class="w-4 h-4 fill-green-500"></i><i data-lucide="star" class="w-4 h-4 fill-green-500"></i></span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section (Replaced Contact Form with Calendly Focus) -->
+    <section id="contact" class="py-24 bg-blue-600 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-blue-500 opacity-50 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-700 opacity-50 blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h3 class="text-3xl md:text-5xl font-bold mb-6 text-white">Ready to scale your brand?</h3>
+            <p class="text-blue-100 mb-12 text-lg max-w-2xl mx-auto">
+                Stop wasting money on marketing that doesn't work. Book a free 30-minute discovery call with our founder, Aditya Ahlawat, to discuss your brand's growth strategy.
+            </p>
+            
+            <a href="https://calendly.com/ahlawataaditya197/30min" target="_blank" class="inline-flex items-center gap-3 bg-white text-blue-600 px-10 py-5 rounded-full font-bold text-xl hover:bg-slate-50 transition shadow-2xl hover:scale-105 duration-300">
+                <i data-lucide="calendar-check" class="w-6 h-6"></i> Book Your Free Strategy Call
+            </a>
+            
+            <p class="mt-8 text-blue-200 text-sm">Or email us directly at <a href="mailto:hello.influpride@gmail.com" class="text-white font-medium underline">hello.influpride@gmail.com</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">IP</span>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">InfluPride</span>
+                </div>
+                <p class="text-sm max-w-sm leading-relaxed mb-6">
+                    India's leading digital and influencer marketing agency. We help brands reach the exact right audience with powerful, data-driven strategies.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-semibold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#home" class="hover:text-blue-400 transition-colors">Home</a></li>
+                    <li><a href="#services" class="hover:text-blue-400 transition-colors">Our Services</a></li>
+                    <li><a href="#influencers" class="hover:text-blue-400 transition-colors">Top Creators</a></li>
+                    <li><a href="#reviews" class="hover:text-blue-400 transition-colors">Client Reviews</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-semibold mb-6">Legal</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 text-sm flex flex-col md:flex-row justify-between items-center">
+            <p>© 2026 InfluPride. All rights reserved.</p>
+            <p class="mt-2 md:mt-0 flex items-center gap-1">
+                Made with <i data-lucide="star" class="w-3.5 h-3.5 fill-blue-500 text-blue-500"></i> by Aditya Ahlawat
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Actions -->
+    <script>
+        lucide.createIcons();
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(!mobileMenu.classList.contains('hidden')) toggleMenu();
+            });
+        });
+    </script>
+</body>
+</html>
